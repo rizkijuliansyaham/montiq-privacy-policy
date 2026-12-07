@@ -70,8 +70,10 @@
 <body>
   <div class="wrap">
     <header>
-      <h1>Kebijakan Privasi — MontiQ</h1>
-      <p class="muted">Terakhir diperbarui: 27 November 2026 · Last updated: November 27, 2026</p>
+      <h1 data-lang="id" class="visible">Kebijakan Privasi — MontiQ</h1>
+      <h1 data-lang="en">Privacy Policy — MontiQ</h1>
+      <p class="muted visible" data-lang="id">Terakhir diperbarui: 27 November 2026</p>
+      <p class="muted" data-lang="en">Last updated: November 27, 2026</p>
       <div class="lang-toggle" role="group" aria-label="Language">
         <button id="btn-id" class="active" onclick="setLang('id')">Bahasa Indonesia</button>
         <button id="btn-en" onclick="setLang('en')">English</button>
@@ -245,13 +247,17 @@
     </section>
 
     <footer>
-      <p class="muted">© 2026 devQ — MontiQ. Aktivitas Belajar Montessori untuk Anak.</p>
+      <p class="muted visible" data-lang="id">© 2026 devQ — MontiQ. Aktivitas Belajar Montessori untuk Anak.</p>
+      <p class="muted" data-lang="en">© 2026 devQ — MontiQ. Montessori Learning Activities for Kids.</p>
     </footer>
   </div>
 
   <script>
     function setLang(lang) {
       document.documentElement.lang = lang;
+      document.title = lang === 'en'
+        ? 'Privacy Policy — MontiQ'
+        : 'Kebijakan Privasi — MontiQ';
       document.querySelectorAll('[data-lang]').forEach(function (el) {
         el.classList.toggle('visible', el.getAttribute('data-lang') === lang);
       });
